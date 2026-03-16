@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kilo-vox.com/sitemap.xml

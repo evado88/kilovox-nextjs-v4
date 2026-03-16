@@ -1,0 +1,28 @@
+
+'use client';
+import Link from "next/link";
+import Image from "next/image";
+import Section from "./Section";
+import AnalyticsCTA from "./AnalyticsCTA";
+import { usePathname } from "next/navigation";
+const NavItem = ({ href, children }) => { const p = usePathname(); const a = p === href; return <Link href={href} className={`text-sm px-1 py-2 hover:text-white ${a?'text-white':'text-white/75'}`}>{children}</Link>};
+export default function Navbar(){
+  return (<header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B1220]/80 backdrop-blur">
+    <Section className="flex h-16 items-center justify-between">
+      <Link href="/" className="flex items-center gap-3">
+        <Image src="/logo-k.jpg" width={164} height={64} alt="Kilovox" className="rounded-xl bg-white/5 p-1"/>
+        <span className="font-extrabold tracking-tight text-white text-lg">KiLoVOX</span>
+      </Link>
+      <nav className="hidden md:flex items-center gap-6">
+        <NavItem href="/">Home</NavItem>
+        <NavItem href="/product">Product</NavItem>
+        <NavItem href="/industry">Industry</NavItem>
+        <NavItem href="/business">Business</NavItem>
+        <NavItem href="/awards">Awards / Future Outlook</NavItem>
+        <NavItem href="/competitive-comparison">Why Choose Us</NavItem>
+        <NavItem href="/demo">Demo</NavItem>
+        <NavItem href="/contact">Contact</NavItem>
+      </nav>
+      <div className="hidden md:block"><AnalyticsCTA href="/contact" event="cta_click" props={{location:"navbar",label:"book_demo"}}>Book a demo</AnalyticsCTA></div>
+    </Section></header>);
+}
